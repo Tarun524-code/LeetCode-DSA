@@ -1,18 +1,14 @@
 class Solution {
-    public int[] arrayChange(int[] nums, int[][] operations) {
-        HashMap<Integer,Integer> hm=new HashMap<>();
-        int n=nums.length;
-        for(int i=0;i<n;i++){
-            hm.put(nums[i],i);
+    public int[] arrayChange(int[] nums, int[][] operations) {      
+        int[] map = new int[1000005];
+        for (int i = 0; i < nums.length; i++) {
+            map[nums[i]] = i+1;
         }
-        
-        for(int i=0;i<operations.length;i++){
-            int num=operations[i][0];
-            int newNum=operations[i][1];
-            int idx=hm.get(num);
-            hm.remove(num);
-            hm.put(newNum,idx);
-            nums[idx]=newNum;
+
+        for (int i = 0; i < operations.length; i++) {
+            int idx = map[operations[i][0]];
+            nums[idx-1] = operations[i][1];
+            map[nums[idx-1]] = idx;
         }
         return nums;
     }
