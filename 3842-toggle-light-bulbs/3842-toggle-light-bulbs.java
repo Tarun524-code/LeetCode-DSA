@@ -1,10 +1,18 @@
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
-        Set<Integer> on = new TreeSet<>();
-        for (int x : bulbs)
-            if (!on.remove(x))
-                on.add(x);
+        List<Integer> list=new ArrayList<>();
+        boolean arr[]=new boolean[101];
+        for(int i=0;i<bulbs.size();i++){
+            int bulb=bulbs.get(i);
+            arr[bulb]=!arr[bulb];
+        }
+        for(int i=0;i<=100;i++){
 
-        return new ArrayList<>(on);
+            if(arr[i]){
+                list.add(i);
+            }
+          
+        }
+          return list;
     }
 }
